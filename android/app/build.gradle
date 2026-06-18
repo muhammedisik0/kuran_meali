@@ -21,7 +21,7 @@ apply plugin: 'org.jetbrains.kotlin.android'
 apply plugin: 'dev.flutter.flutter-gradle-plugin'
 
 android {
-    namespace "com.example.kuran_meali"
+    namespace "com.mahmutkisa.meal"
 
     compileSdk flutter.compileSdkVersion
     ndkVersion flutter.ndkVersion

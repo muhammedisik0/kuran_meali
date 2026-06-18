@@ -1,3 +1,17 @@
-# kuran_interpretation
+# kuran_meali
 
-Quran interpretation PDF file(s) inserted into the app in order to ease reading and to navigating between surahs alongwith a few functionality.
+## Overview
+
+A lightweight Flutter app that provides a Turkish Qur’an translation in PDF format. It is designed to offer a simple app-based reading experience.
+
+## Features
+
+- Read PDF-based content
+- Navigate between surahs
+- Bookmark the last page
+- Add notes
+
+## Tech Stack
+
+- Flutter
+- Dart

@@ -1,4 +1,4 @@
-package com.example.kuran_meali
+package com.mahmutkisa.meal
 
 import io.flutter.embedding.android.FlutterActivity
 
