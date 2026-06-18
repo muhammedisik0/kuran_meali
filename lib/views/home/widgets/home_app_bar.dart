@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../constants/color_constants.dart';
 import '../../../models/surah_model.dart';
-import '../../../widgets/custom_icon_button.dart';
 
 class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Surah surah;
@@ -26,13 +25,13 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
       foregroundColor: ColorConstants.white,
       centerTitle: true,
       title: Text('${surah.name} Sûresi'),
-      leading: CustomIconButton(
+      leading: IconButton(
         onPressed: onNotesPressed,
         tooltip: 'Notlar',
         icon: const Icon(Icons.assignment),
       ),
       actions: [
-        CustomIconButton(
+        IconButton(
           onPressed: onSettingsPressed,
           tooltip: 'Ayarlar',
           icon: Icon(Icons.settings),

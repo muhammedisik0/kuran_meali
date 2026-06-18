@@ -43,7 +43,6 @@ class NotesView extends StatelessWidget {
       ),
       floatingActionButton: Container(
         height: 60,
-        padding: const EdgeInsets.symmetric(horizontal: 5),
         decoration: const BoxDecoration(
           color: ColorConstants.teal,
           borderRadius: BorderRadius.only(
@@ -51,12 +50,14 @@ class NotesView extends StatelessWidget {
             bottomRight: Radius.circular(20),
           ),
         ),
+        padding: const EdgeInsets.all(5),
         child: CustomIconButton(
-          onPressed: () async {
+          onTap: () async {
             final note = await DialogHelper.showAddNoteDialog(context);
             if (note != null) notesViewModel.addNote(note);
           },
-          icon: const Icon(Icons.add),
+          tooltip: 'Not ekle',
+          icon: Icons.add_outlined,
         ),
       ),
     );

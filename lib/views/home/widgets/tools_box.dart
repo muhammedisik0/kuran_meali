@@ -23,23 +23,26 @@ class ToolsBox extends StatelessWidget {
           bottomRight: Radius.circular(20),
         ),
       ),
+      padding: EdgeInsets.symmetric(horizontal: 5),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           CustomIconButton(
-            onPressed: onPinPage,
-            icon: const Icon(Icons.push_pin_outlined),
+            onTap: onPinPage,
+            tooltip: 'Kaldığım yeri işaretle',
+            icon: Icons.push_pin_outlined,
           ),
           Padding(
-            padding: EdgeInsets.symmetric(vertical: 15),
+            padding: EdgeInsets.symmetric(vertical: 15, horizontal: 5),
             child: CustomVerticalDivider(),
           ),
           CustomIconButton(
-            onPressed: () async {
+            onTap: () async {
               final note = await DialogHelper.showAddNoteDialog(context);
               if (note != null) onAddNote(note);
             },
-            icon: const Icon(Icons.add),
+            tooltip: 'Not ekle',
+            icon: Icons.add_outlined,
           ),
         ],
       ),

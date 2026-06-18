@@ -4,7 +4,6 @@ import '../../../constants/color_constants.dart';
 import '../../../constants/path_constants.dart';
 import '../../../helpers/bottom_sheet_helper.dart';
 import '../../../models/surah_model.dart';
-import '../../../widgets/custom_icon_button.dart';
 
 class PageNavigationBar extends StatelessWidget {
   final VoidCallback onPrevious;
@@ -37,15 +36,17 @@ class PageNavigationBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          CustomIconButton(
+          IconButton(
             onPressed: onJumpBack,
             icon: const Icon(Icons.keyboard_double_arrow_left),
             tooltip: '5 sayfa geri',
+            color: ColorConstants.white,
           ),
-          CustomIconButton(
+          IconButton(
             onPressed: onPrevious,
             icon: const Icon(Icons.navigate_before),
             tooltip: 'Önceki sayfa',
+            color: ColorConstants.white,
           ),
           const SizedBox(width: 10),
           GestureDetector(
@@ -57,15 +58,17 @@ class PageNavigationBar extends StatelessWidget {
             child: Image.asset(PathConstants.icQuran, width: 36),
           ),
           const SizedBox(width: 10),
-          CustomIconButton(
+          IconButton(
             onPressed: onNext,
             icon: const Icon(Icons.navigate_next),
             tooltip: 'Sonraki sayfa',
+            color: ColorConstants.white,
           ),
-          CustomIconButton(
+          IconButton(
             onPressed: onJumpForward,
             icon: const Icon(Icons.keyboard_double_arrow_right),
             tooltip: '5 sayfa ileri',
+            color: ColorConstants.white,
           ),
         ],
       ),

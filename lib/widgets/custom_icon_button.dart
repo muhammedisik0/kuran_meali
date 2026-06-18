@@ -3,24 +3,32 @@ import 'package:flutter/material.dart';
 import '../constants/color_constants.dart';
 
 class CustomIconButton extends StatelessWidget {
-  final VoidCallback onPressed;
-  final Icon icon;
-  final String? tooltip;
+  final VoidCallback onTap;
+  final String tooltip;
+  final IconData icon;
 
   const CustomIconButton({
     super.key,
-    required this.onPressed,
+    required this.onTap,
+    required this.tooltip,
     required this.icon,
-    this.tooltip,
   });
 
   @override
   Widget build(BuildContext context) {
-    return IconButton(
-      onPressed: onPressed,
-      icon: icon,
-      tooltip: tooltip,
-      color: ColorConstants.white,
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(10),
+          child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Icon(icon, color: ColorConstants.white),
+          ),
+        ),
+      ),
     );
   }
 }
