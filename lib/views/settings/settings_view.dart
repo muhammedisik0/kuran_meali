@@ -1,20 +1,94 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'package:launch_review/launch_review.dart';
+import 'package:launch_review_latest/launch_review_latest.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../constants/app_constants.dart';
 import '../../constants/color_constants.dart';
 import '../../constants/text_constants.dart';
-import 'widgets/settings_item_button_widget.dart';
+import '../../helpers/snackbar_helper.dart';
+import 'widgets/settings_item_button.dart';
 
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      appBar: _IAppBar(),
+    return _SettingsView(
+      title: TextConstants.settings,
+      onShareApp: () async {
+        try {
+          await SharePlus.instance
+              .share(ShareParams(text: AppConstants.playStoreUrl));
+        } catch (e) {
+          if (!context.mounted) return;
+          SnackBarHelper.showErrorSnackBar(
+              context, TextConstants.defaultErrorMessage);
+        }
+      },
+      onRateApp: () async {
+        try {
+          await LaunchReviewLatest.launch(
+              androidAppId: AppConstants.packageName);
+        } catch (e) {
+          if (!context.mounted) return;
+          SnackBarHelper.showErrorSnackBar(
+              context, TextConstants.defaultErrorMessage);
+        }
+      },
+      onContactUs: () async {
+        try {
+          final email = Uri.encodeComponent(AppConstants.contactEmail);
+          final subject = Uri.encodeComponent('Geri Bildirim');
+          final body = Uri.encodeComponent('');
+          final url = Uri.parse('mailto:$email?subject=$subject&body=$body');
+
+          if (await canLaunchUrl(url)) {
+            await launchUrl(url);
+          } else {
+            if (!context.mounted) return;
+            SnackBarHelper.showErrorSnackBar(
+                context, TextConstants.defaultErrorMessage);
+          }
+        } catch (e) {
+          if (!context.mounted) return;
+          SnackBarHelper.showErrorSnackBar(
+              context, TextConstants.defaultErrorMessage);
+        }
+      },
+      version: '${TextConstants.version} ${AppConstants.version}',
+    );
+  }
+}
+
+class _SettingsView extends StatelessWidget {
+  final String title;
+  final VoidCallback onShareApp;
+  final VoidCallback onRateApp;
+  final VoidCallback onContactUs;
+  final String version;
+
+  const _SettingsView({
+    required this.title,
+    required this.onShareApp,
+    required this.onRateApp,
+    required this.onContactUs,
+    required this.version,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: ColorConstants.teal,
+        foregroundColor: ColorConstants.white,
+        title: Text(title),
+        leading: IconButton(
+          onPressed: Navigator.of(context).pop,
+          icon: const Icon(Icons.arrow_back),
+          tooltip: 'Geri',
+        ),
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(vertical: 10),
         child: Column(
@@ -22,93 +96,33 @@ class SettingsView extends StatelessWidget {
           children: [
             Column(
               children: [
-                ShareAppButton(),
-                RateAppButton(),
-                ContactUsButton(),
+                SettingsItemButton(
+                  onPressed: onShareApp,
+                  icon: const Icon(Icons.share_outlined),
+                  text: TextConstants.shareApp,
+                ),
+                SettingsItemButton(
+                  onPressed: onRateApp,
+                  icon: const Icon(Icons.star_rate_outlined),
+                  text: TextConstants.rateApp,
+                ),
+                SettingsItemButton(
+                  onPressed: onContactUs,
+                  icon: const Icon(Icons.mail_outlined),
+                  text: TextConstants.contactUs,
+                ),
               ],
             ),
-            VersionNumber(),
+            Text(
+              version,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+                color: ColorConstants.mediumGray,
+              ),
+            ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _IAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const _IAppBar();
-
-  @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
-
-  @override
-  Widget build(BuildContext context) {
-    return AppBar(
-      backgroundColor: ColorConstants.teal,
-      title: const Text(TextConstants.settings),
-    );
-  }
-}
-
-class ShareAppButton extends StatelessWidget {
-  const ShareAppButton({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return SettingsItemButton(
-      onPressed: () => Share.share(AppConstants.playStoreUrl),
-      icon: const Icon(Icons.share_outlined),
-      text: TextConstants.shareApp,
-    );
-  }
-}
-
-class RateAppButton extends StatelessWidget {
-  const RateAppButton({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return SettingsItemButton(
-      onPressed: () =>
-          LaunchReview.launch(androidAppId: AppConstants.packageName),
-      icon: const Icon(Icons.star_rate_outlined),
-      text: TextConstants.rateApp,
-    );
-  }
-}
-
-class ContactUsButton extends StatelessWidget {
-  const ContactUsButton({super.key});
-
-  void onContactUsPressed() {
-    final String email = Uri.encodeComponent(AppConstants.contactEmail);
-    final String subject = Uri.encodeComponent('Geri Bildirim');
-    final String body = Uri.encodeComponent('');
-    Uri url = Uri.parse('mailto:$email?subject=$subject&body=$body');
-    launchUrl(url);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return SettingsItemButton(
-      onPressed: onContactUsPressed,
-      icon: const Icon(Icons.mail_outlined),
-      text: TextConstants.contactUs,
-    );
-  }
-}
-
-class VersionNumber extends StatelessWidget {
-  const VersionNumber({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Text(
-      '${TextConstants.version} ${AppConstants.appVersion}',
-      style: TextStyle(
-        fontSize: 14,
-        fontWeight: FontWeight.w500,
-        color: ColorConstants.mediumGray,
       ),
     );
   }

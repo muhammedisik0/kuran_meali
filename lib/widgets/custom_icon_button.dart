@@ -1,25 +1,26 @@
 import 'package:flutter/material.dart';
-import 'package:kuran_meali/constants/color_constants.dart';
+
+import '../constants/color_constants.dart';
 
 class CustomIconButton extends StatelessWidget {
+  final VoidCallback onPressed;
+  final Icon icon;
+  final String? tooltip;
+
   const CustomIconButton({
-    Key? key,
+    super.key,
     required this.onPressed,
     required this.icon,
-  }) : super(key: key);
-
-  final Function() onPressed;
-  final Icon icon;
+    this.tooltip,
+  });
 
   @override
   Widget build(BuildContext context) {
     return IconButton(
       onPressed: onPressed,
       icon: icon,
+      tooltip: tooltip,
       color: ColorConstants.white,
-      highlightColor: ColorConstants.transparent,
-      splashColor: ColorConstants.transparent,
-      padding: EdgeInsets.zero,
     );
   }
 }

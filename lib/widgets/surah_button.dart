@@ -1,17 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:kuran_meali/models/surah_model.dart';
 
-import '../../constants/color_constants.dart';
+import '../constants/color_constants.dart';
 
 class SurahButton extends StatelessWidget {
-  const SurahButton({
-    super.key,
-    required this.onPressed,
-    required this.surah,
-  });
-
-  final VoidCallback onPressed;
   final Surah surah;
+  final VoidCallback onPressed;
+
+  const SurahButton({super.key, required this.surah, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {

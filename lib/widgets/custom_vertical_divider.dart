@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../constants/color_constants.dart';
+import '../constants/color_constants.dart';
 
-class IVerticalDivider extends StatelessWidget {
-  const IVerticalDivider({super.key});
+class CustomVerticalDivider extends StatelessWidget {
+  const CustomVerticalDivider({super.key});
 
   @override
   Widget build(BuildContext context) {

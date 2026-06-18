@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../constants/color_constants.dart';
@@ -6,25 +8,13 @@ import '../../constants/route_constants.dart';
 import '../../constants/text_constants.dart';
 
 class SplashView extends StatefulWidget {
-  const SplashView({Key? key}) : super(key: key);
+  const SplashView({super.key});
 
   @override
   State<SplashView> createState() => _SplashViewState();
 }
 
 class _SplashViewState extends State<SplashView> {
-  @override
-  void initState() {
-    super.initState();
-    navigateToHomeScreen();
-  }
-
-  Future<void> navigateToHomeScreen() async {
-    await Future.delayed(const Duration(seconds: 2));
-    // ignore: use_build_context_synchronously
-    Navigator.pushReplacementNamed(context, RouteConstants.home);
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -48,11 +38,10 @@ class _SplashViewState extends State<SplashView> {
                     ),
                   ),
                   const SizedBox(height: 20),
-                  Ink(
+                  Container(
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(5),
-                      color: ColorConstants.white,
-                    ),
+                        borderRadius: BorderRadius.circular(5),
+                        color: ColorConstants.white),
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     child: const Text(
@@ -75,5 +64,16 @@ class _SplashViewState extends State<SplashView> {
         ),
       ),
     );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _onInit();
+  }
+
+  void _onInit() async {
+    Timer(Durations.extralong4,
+        () => Navigator.pushReplacementNamed(context, RouteConstants.home));
   }
 }

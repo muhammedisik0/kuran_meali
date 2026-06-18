@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:uuid/uuid.dart';
 
 import '../constants/color_constants.dart';
 import '../constants/text_constants.dart';
 import '../models/note_model.dart';
-import '../widgets/base_widgets/custom_text_field_widget.dart';
-import '../widgets/common_widgets/action_button_widget.dart';
+import '../widgets/custom_text_field.dart';
+import '../widgets/action_button.dart';
 
 class DialogHelper {
-  static Future showAddNoteDialog(BuildContext context,
-      {bool isEdit = false, Note? note}) {
-    TextEditingController titleController = TextEditingController();
-    TextEditingController contentController = TextEditingController();
+  static Future<Note?> showAddNoteDialog(BuildContext context,
+      {bool isEdit = false, Note? noteToEdit}) {
+    final titleController = TextEditingController();
+    final contentController = TextEditingController();
 
     if (isEdit) {
-      titleController.text = note!.title;
-      contentController.text = note.content;
+      titleController.text = noteToEdit!.title;
+      contentController.text = noteToEdit.content;
     }
 
     return showDialog(
@@ -43,18 +44,23 @@ class DialogHelper {
           ),
           actions: [
             ActionButton(
-              onPressed: () => Navigator.of(context).pop([false]),
-              foregroundColor: ColorConstants.black,
+              onPressed: () => Navigator.of(context).pop(),
               backgroundColor: ColorConstants.transparent,
+              foregroundColor: ColorConstants.black,
               text: TextConstants.cancel,
             ),
             ActionButton(
               onPressed: () {
-                String title = titleController.text.trim();
-                String content = contentController.text.trim();
+                final title = titleController.text.trim();
+                final content = contentController.text.trim();
+
                 if (title.isNotEmpty && content.isNotEmpty) {
-                  final note = Note(title: title, content: content);
-                  Navigator.of(context).pop([true, note]);
+                  final note = Note(
+                    id: isEdit ? noteToEdit!.id : const Uuid().v4(),
+                    title: title,
+                    content: content,
+                  );
+                  Navigator.of(context).pop(note);
                 }
               },
               foregroundColor: ColorConstants.white,
@@ -85,7 +91,7 @@ class DialogHelper {
             ActionButton(
               onPressed: () => Navigator.of(context).pop(true),
               foregroundColor: ColorConstants.white,
-              backgroundColor: ColorConstants.red,
+              backgroundColor: Colors.red,
               text: TextConstants.delete,
             ),
           ],

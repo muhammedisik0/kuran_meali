@@ -1,7 +1,7 @@
 class RouteConstants {
   RouteConstants._();
 
-  static const String initialRoute = '/';
+  static const String initial = '/';
   static const String home = '/home';
   static const String settings = '/settings';
   static const String notes = '/notes';

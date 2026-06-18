@@ -1,72 +1,64 @@
 import 'package:flutter/material.dart';
-import 'package:kuran_meali/view_models/notes_view_model.dart';
 import 'package:provider/provider.dart';
 
 import '../../constants/color_constants.dart';
 import '../../constants/text_constants.dart';
-import '../../widgets/common_widgets/add_icon_button_widget.dart';
-import 'widgets/note_card_widget.dart';
+import '../../helpers/dialog_helper.dart';
+import '../../view_models/notes_view_model.dart';
+import '../../widgets/custom_icon_button.dart';
+import 'widgets/note_card.dart';
 
 class NotesView extends StatelessWidget {
   const NotesView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      appBar: _IAppBar(),
-      body: _NotesListView(),
-      floatingActionButton: _AddIconButton(),
-    );
-  }
-}
+    final notesViewModel = context.watch<NotesViewModel>();
 
-class _IAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const _IAppBar();
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: ColorConstants.teal,
+        foregroundColor: Colors.white,
+        title: const Text(TextConstants.notes),
+      ),
+      body: ListView.builder(
+        itemCount: notesViewModel.notes.length,
+        itemBuilder: (context, index) {
+          final note = notesViewModel.notes[index];
 
-  @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
-
-  @override
-  Widget build(BuildContext context) {
-    return AppBar(
-      backgroundColor: ColorConstants.teal,
-      title: const Text(TextConstants.notes),
-    );
-  }
-}
-
-class _NotesListView extends StatelessWidget {
-  const _NotesListView();
-
-  @override
-  Widget build(BuildContext context) {
-    return Consumer<NotesViewModel>(
-      builder: (context, viewModel, child) {
-        return ListView.builder(
-          itemCount: viewModel.listOfNotes.length,
-          itemBuilder: (context, index) => NoteCard(index),
-        );
-      },
-    );
-  }
-}
-
-class _AddIconButton extends StatelessWidget {
-  const _AddIconButton();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 60,
-      padding: const EdgeInsets.symmetric(horizontal: 5),
-      decoration: const BoxDecoration(
-        color: ColorConstants.teal,
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(20),
-          bottomRight: Radius.circular(20),
+          return NoteCard(
+            note: note,
+            onEdit: () async {
+              final editedNote = await DialogHelper.showAddNoteDialog(context,
+                  isEdit: true, noteToEdit: note);
+              if (editedNote != null) notesViewModel.editNote(editedNote);
+            },
+            onDelete: () async {
+              final isConfirmed =
+                  await DialogHelper.showConfirmationDialog(context);
+              if (isConfirmed) notesViewModel.deleteNote(note.id);
+            },
+          );
+        },
+      ),
+      floatingActionButton: Container(
+        height: 60,
+        padding: const EdgeInsets.symmetric(horizontal: 5),
+        decoration: const BoxDecoration(
+          color: ColorConstants.teal,
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(20),
+            bottomRight: Radius.circular(20),
+          ),
+        ),
+        child: CustomIconButton(
+          onPressed: () async {
+            final note = await DialogHelper.showAddNoteDialog(context);
+            if (note != null) notesViewModel.addNote(note);
+          },
+          icon: const Icon(Icons.add),
         ),
       ),
-      child: const AddIconButton(),
     );
   }
 }

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
-class OverlayEntryWidget extends StatelessWidget {
-  const OverlayEntryWidget({
+class OverlayEntry extends StatelessWidget {
+  const OverlayEntry({
     super.key,
     required this.pdfViewerController,
     required this.details,

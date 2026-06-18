@@ -3,13 +3,13 @@ import 'package:kuran_meali/constants/color_constants.dart';
 
 class CustomTextField extends StatelessWidget {
   const CustomTextField({
-    Key? key,
+    super.key,
     required this.controller,
     required this.labelText,
     this.maxLines,
     this.autoFocus,
     this.inputAction,
-  }) : super(key: key);
+  });
 
   final TextEditingController controller;
   final String labelText;

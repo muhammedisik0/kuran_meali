@@ -29,4 +29,7 @@ class TextConstants {
   static const String surahOf = 'Sûresi';
   static const String surahs = 'Sûreler';
   static const String version = 'Versiyon';
+
+  static const String defaultErrorMessage =
+      'Bir sorun oluştu, lütfen tekrar deneyin.';
 }
