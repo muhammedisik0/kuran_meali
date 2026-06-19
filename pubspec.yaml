@@ -1,7 +1,7 @@
 name: kuran_meali
 description: A new Flutter project.
 publish_to: "none"
-version: 3.1.0+6
+version: 3.2.0+7
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
@@ -11,7 +11,7 @@ dependencies:
     sdk: flutter
   auto_size_text: ^3.0.0
   get_storage: ^2.1.1
-  launch_review_latest: ^1.0.0 
+  launch_review_latest: ^1.0.0
   share_plus: ^12.0.2
   url_launcher: ^6.1.10
   syncfusion_flutter_pdfviewer: ^33.2.13
@@ -30,22 +30,3 @@ flutter:
   assets:
     - assets/docs/
     - assets/icons/
-
-changelog: |
-  # Change Log - Version 3.1.0+6
-
-  Project Structure:
-  - Updated folder structure for better organization.
-
-  Issue Fix:
-  - Distortions in the copied text is a little fixed.
-
-  UI Enhancements:
-  - Surahs dialog replaced with a bottom sheet for improved user experience.
-
-  New Library Added:
-  - Added `top_snackbar_flutter` library for enhanced snackbar functionality.
-
-  User Experience:
-  - Enhanced the skip-to-next-surah button, allowing it to jump 5 pages forward for improved functionality.
-
