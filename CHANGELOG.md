@@ -16,10 +16,14 @@
 - Restructure folders for better project organization
 - Clean up copied text
 
-## v2.0.1
+## v3.0.0
 
 - Add text copying functionality
 - Split the single large PDF file into 114 separate, per-surah PDF files
 - Switch PDF viewer package from `pdfx` to `syncfusion_flutter_pdfviewer`
 - Integrate `provider` package for state management
 - Apply minor UI refinements
+
+## v2.0.0
+
+- Release 2.0.0 — changes not documented yet
