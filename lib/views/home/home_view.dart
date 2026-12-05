@@ -33,12 +33,15 @@ class HomeView extends StatelessWidget {
           surah: homeViewModel.currentSurah,
         ),
       ),
-      bottomNavigationBar: PageNavigationBar(
-        onPrevious: homeViewModel.navigateToPreviousPage,
-        onNext: homeViewModel.navigateToNextPage,
-        onJumpBack: homeViewModel.jumpTo5PagesBack,
-        onJumpForward: homeViewModel.jumpTo5PagesForward,
-        onSurahSelected: (surah) => homeViewModel.goToSurah(surah.number),
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: PageNavigationBar(
+          onPrevious: homeViewModel.navigateToPreviousPage,
+          onNext: homeViewModel.navigateToNextPage,
+          onJumpBack: homeViewModel.jumpTo5PagesBack,
+          onJumpForward: homeViewModel.jumpTo5PagesForward,
+          onSurahSelected: (surah) => homeViewModel.goToSurah(surah.number),
+        ),
       ),
       floatingActionButton: ToolsBox(
         onPinPage: () {
