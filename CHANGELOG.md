@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.2.1
+
+- Fix system bar overlap in `PageNavigationBar`
+
 ## v3.2.0
 
 - Update app display name
